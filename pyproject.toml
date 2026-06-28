@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "holley-datalog-analyzer"
+version = "0.1.0"
+description = "Convert Holley EFI .dl and .dlz log files to CSV"
+requires-python = ">=3.8"
+readme = "README.md"
+
+[project.scripts]
+holley-decoder = "holley_decoder.decoder:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["holley_decoder*"]
+
+[tool.setuptools.package-data]
+holley_decoder = ["DumpDecoded.cs", "DumpDecoded.exe"]
